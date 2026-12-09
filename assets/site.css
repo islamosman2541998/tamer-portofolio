@@ -59,6 +59,7 @@ a.chip:hover,button.chip:hover{border-color:var(--navy)}
 .site-header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:28px;padding-bottom:28px;position:relative}
 .logo{font-size:22px;font-weight:700;color:#fff;text-decoration:none}
 .logo span{color:var(--gold)}
+.logo img{display:block;height:46px;width:auto}
 .nav{display:flex;gap:34px;font-size:15px}
 .nav a{color:var(--soft);text-decoration:none;transition:color .15s}
 .nav a:hover,.nav a[aria-current="page"]{color:#fff}
@@ -68,7 +69,7 @@ a.chip:hover,button.chip:hover{border-color:var(--navy)}
 /* ===== الهيرو ===== */
 .hero{padding-top:72px;padding-bottom:120px;display:flex;gap:64px;align-items:center}
 .hero-text{flex:1.15}
-.hero h1{font-size:44px;line-height:1.45}
+.hero h1{font-size:44px;line-height:1.8}
 .hero .lead{margin:26px 0 0;font-size:19px;color:var(--soft);max-width:540px}
 .hero-ctas{display:flex;gap:14px;margin-top:40px;flex-wrap:wrap}
 .hero-stats{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:14px}
@@ -112,6 +113,7 @@ a.chip:hover,button.chip:hover{border-color:var(--navy)}
 .portrait .mono{font-family:'Alexandria',sans-serif;font-size:96px;font-weight:700;color:#fff;letter-spacing:2px;direction:ltr}
 .portrait .mono span{color:var(--gold)}
 .portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.portrait .mono-logo{position:static;width:72%;height:auto;object-fit:contain}
 .about-text{flex:1}
 .about-text h2{margin:0 0 20px}
 .about-text p{margin:0;font-size:17px;max-width:640px}
@@ -210,13 +212,18 @@ a.chip:hover,button.chip:hover{border-color:var(--navy)}
 .wa-form select:invalid{color:#8A93A0}
 .wa-form .btn{width:100%;border-radius:12px;padding:15px;margin-top:4px}
 .form-note{margin:0;font-size:13px;color:var(--muted);text-align:center}
+.form-note:empty{display:none}
 
 /* ===== الفوتر ===== */
 .site-footer{padding-bottom:40px;display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;font-size:14px;color:var(--muted)}
-.site-footer .logo{color:var(--navy);font-size:16px}
+.site-footer .logo img{height:36px}
 .foot-links{display:flex;gap:18px;flex-wrap:wrap}
 .foot-links a{color:var(--muted);text-decoration:none}
 .foot-links a:hover{color:var(--navy)}
+.foot-links{align-items:center}
+.foot-in{display:inline-flex;line-height:0}
+.foot-in:hover{color:#0A66C2!important}
+@media (min-width:901px){.foot-links{margin-left:76px}}
 
 /* شريط الموبايل الثابت */
 .mbar{display:none}
@@ -241,6 +248,7 @@ a.chip:hover,button.chip:hover{border-color:var(--navy)}
 
   .site-header{padding-top:18px;padding-bottom:18px}
   .logo{font-size:19px}
+  .logo img{height:38px}
   .menu-btn{display:inline-flex}
   .header-cta{display:none}
   .nav{display:none;position:absolute;top:calc(100% - 6px);left:20px;right:20px;z-index:40;flex-direction:column;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:8px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
@@ -364,8 +372,7 @@ a.chip:hover,button.chip:hover{border-color:var(--navy)}
 .wa-float:hover{transform:scale(1.08);box-shadow:0 8px 26px rgba(0,0,0,.3)}
 .wa-float svg{width:34px;height:34px;fill:currentColor}
 @media (max-width:900px){
-  /* فوق شريط الموبايل الثابت */
-  .wa-float{left:16px;bottom:calc(88px + env(safe-area-inset-bottom));width:54px;height:54px}
-  .wa-float svg{width:30px;height:30px}
+  /* على الموبايل: شريط واتساب الثابت تحت كفاية */
+  .wa-float{display:none}
 }
 @media print{.wa-float{display:none}}
